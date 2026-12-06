@@ -58,6 +58,28 @@ FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryou
                "#reelsinstagram", "#viralreels", "#instadaily"}
 
 
+def set_lang(lang="en"):
+    """Fork (ecajg2b): Spanish asks, accented hashtags and names. en = upstream."""
+    global HASHTAG_RE, CONCRETE_RE, ASKS, FILLER_TAGS
+    if lang == "en":
+        return
+    HASHTAG_RE = re.compile(r"(?:^|\s)(#\w+)")
+    CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\\b[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}\\b", re.MULTILINE)
+    ASKS = [
+        (re.compile(r"(?i)\bcomenta (?:la palabra |\")?[A-ZÁÉÍÓÚÑ0-9]{2,}\b"), "comenta una palabra clave"),
+        (re.compile(r"(?i)\b(?:escr[ií]beme|m[aá]ndame un (?:dm|mensaje)|env[ií]ame un (?:dm|mensaje))\b"), "DM"),
+        (re.compile(r"(?i)\bgu[aá]rd(?:a|alo|ala|en) (?:esto|este|esta)?\b"), "guarda esto"),
+        (re.compile(r"(?i)\bcomp[aá]rt(?:e|elo|ela|an)\b"), "comparte esto"),
+        (re.compile(r"(?i)\bs[ií]gue(?:me|nos)\b"), "seguir"),
+        (re.compile(r"(?i)\b(?:link|enlace) en (?:la |mi )?bio\b"), "link en la bio"),
+        (re.compile(r"(?i)\b(?:desliza|toca)\b"), "deslizar o tocar"),
+        (re.compile(r"(?i)\bd[ií]me\b|\bqu[eé] har[ií]as\b|\bcu[aá]l (?:prefieres|elegir[ií]as)\b"), "responder una pregunta"),
+        (re.compile(r"(?i)\b(?:cotiza|agenda|escr[ií]benos|ll[aá]manos|whatsapp)\b"), "contacto"),
+    ]
+    FILLER_TAGS = FILLER_TAGS | {"#parati", "#paratii", "#explorar", "#tendencia",
+                                 "#viralvideo", "#reelsviral", "#instagram"}
+
+
 def visible_window(text, cut):
     """What the feed shows. Instagram cuts mid-word, so this does too."""
     flat = text.strip()
@@ -199,7 +221,10 @@ def main():
                     help=f"characters shown before '... more' (default {TRUNCATE})")
     ap.add_argument("--keywords", default="", help="comma-separated terms you want to be found for")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=["en", "es"], default="en",
+                    help="caption language (default en, same as upstream)")
     args = ap.parse_args()
+    set_lang(args.lang)
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
     a = analyse(raw, cut=args.truncate, keywords=args.keywords.split(","))

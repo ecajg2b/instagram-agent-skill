@@ -153,6 +153,7 @@ def pass_lexical(text, lex):
                                                       # then the clause after it went
     text = text.replace("...", "\x00ELL\x00")          # protect real ellipses
     text = re.sub(r"\.\s*\.+", ".", text)
+    text = re.sub(r"[¡¿]\s*[!?]", "", text)            # Spanish: a deleted "¡Síguenos!" leaves "¡!"
     text = re.sub(r"([!?])\s*\.", r"\1", text)
     text = text.replace("\x00ELL\x00", "...")
     text = re.sub(r"(?m)^[ \t]+$", "", text)
@@ -259,10 +260,14 @@ def main():
     ap.add_argument("-o", "--out", help="write cleaned text here instead of stdout")
     ap.add_argument("--report", action="store_true", help="print what changed, to stderr")
     ap.add_argument("--json", action="store_true", help="emit {text, report} as JSON")
-    ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
+    ap.add_argument("--lexicon", help="path to the lexicon (default slop.json, or slop.es.json with --lang es)")
+    ap.add_argument("--lang", choices=["en", "es"], default="en",
+                    help="draft language (default en, same as upstream)")
     args = ap.parse_args()
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
+    if not args.lexicon:
+        args.lexicon = os.path.join(HERE, "slop.es.json") if args.lang == "es" else LEX
     lex = load_lexicon(args.lexicon)
     clean, report = humanize(raw, lex)
 

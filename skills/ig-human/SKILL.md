@@ -20,6 +20,8 @@ python3 detect.py draft.txt                    # score it, five checks
 python3 detect.py before.txt after.txt         # prove the delta
 ```
 
+Spanish text: add `--lang es` to every script in this folder (Spanish word lists and lexicon). See LANG.md at the repo root.
+
 Both read `slop.json`: 154 stock words and phrases with plain-English
 replacements, 18 invisible character classes, 11 typographic substitutions and
 16 structural tells. The last block of each list is Instagram-specific, the

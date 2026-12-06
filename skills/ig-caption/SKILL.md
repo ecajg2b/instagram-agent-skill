@@ -10,6 +10,8 @@ description: >-
 
 # ig-caption
 
+Spanish captions, scripts or hooks: add `--lang es` to the scripts here. See LANG.md at the repo root.
+
 One tool lives in this folder and it runs:
 
 ```bash

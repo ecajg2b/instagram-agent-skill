@@ -1,0 +1,302 @@
+{
+  "version": "1.0-es",
+  "note": "Las mismas 26 fórmulas de hooks.json, en español (--lang es). Mismos ids, mismo orden de clasificación. Los ejemplos están adaptados a domótica, seguridad y redes en Panamá. Las regex `match` son propias del español, no traducciones; se aplican sin distinguir mayúsculas.",
+  "rules": [
+    "Escribe por separado la línea hablada y la de pantalla. La de pantalla es la más corta y directa, seis palabras o menos, sin puntuación que no haga falta.",
+    "Sin preparación. El video empieza en la oración a la que normalmente llegarías en el segundo seis.",
+    "Di el número. 'Mucho' no es un número, y 'tanto tiempo' tampoco.",
+    "El primer cuadro también es gancho. Una cabeza hablando quieta en el 0:00, sin movimiento ni texto, son tres ganchos perdidos.",
+    "Si el gancho le serviría a cualquier otro de tu nicho, no es tu gancho. Pon lo que solo tú puedes decir.",
+    "Un gancho promete algo. Entrégalo antes de la mitad o la retención que compraste se devuelve."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Confesión de costo",
+      "template": "{Monto exacto} me costó {un error}.",
+      "example": "$4,000 me costó no poner UPS en el rack.",
+      "on_screen": "ERROR DE $4,000",
+      "best_for": "Confianza rápida. La gente termina los videos donde el que queda mal eres tú.",
+      "trap": "Un costo inventado. 'Me costó la paz mental' no es un número y todos lo notan.",
+      "match": "\\$\\s?\\d[\\d,]*\\s+me (?:cost[oó]|sal[ií]o)\\b|\\bme (?:cost[oó]|sal[ií]o)\\b[^.!?]{0,20}\\$\\s?\\d|\\b(?:perd[ií]|bot[eé])\\b[^.!?]{0,20}\\$\\s?\\d|\\bnos cost[oó]\\b"
+    },
+    {
+      "id": 2,
+      "name": "Orden negativa",
+      "template": "Deja de {acción común}. Haz {alternativa}.",
+      "example": "Deja de comprar cámaras de $30 en Amazon. Compra dos buenas y ponles NVR.",
+      "on_screen": "NO COMPRES ESTAS CÁMARAS",
+      "best_for": "Guardados y discusión. El imperativo llama la atención que una afirmación no logra.",
+      "trap": "Decirle a la gente que deje algo que nadie hace. El hábito tiene que ser uno que el espectador reconozca en sí mismo.",
+      "match": "^\\s*[¡]?(?:deja de|para de|dej[aá] de|no (?:compres|instales|pongas|uses|hagas|pagues|conectes)|nunca)\\b"
+    },
+    {
+      "id": 3,
+      "name": "Nadie te dice",
+      "template": "Nadie te dice que {verdad incómoda sobre lo que quieren}.",
+      "example": "Nadie te dice que tu Wi-Fi se cae por el router que te dio el proveedor.",
+      "on_screen": "EL ROUTER DEL PROVEEDOR",
+      "best_for": "Audiencias nuevas. Te posiciona como el que dice lo que nadie dice.",
+      "trap": "Elegir una verdad que todos ya dicen. Si los comentarios te dan la razón antes de terminar, no era secreto.",
+      "match": "\\b(?:nadie|ning[uú]n \\w+)\\s+(?:te |les |nos )?(?:dice|dijo|cuenta|contó|habla|explica|menciona|enseña)\\b|\\blo que nadie (?:te |les )?(?:dice|cuenta)\\b"
+    },
+    {
+      "id": 4,
+      "name": "El reemplazo",
+      "template": "{Esto} reemplazó {algo caro} por {precio}.",
+      "example": "Este switch de $15 reemplazó una visita técnica de $120.",
+      "on_screen": "$120 -> $15",
+      "best_for": "Demos y videos de equipos. La diferencia de precio hace el trabajo.",
+      "trap": "Exagerar el reemplazo. Si reemplazó el 60% del trabajo, di 60%, o lo dirán los comentarios.",
+      "match": "\\breemplaz[oóa]\\w*\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breemplaz\\w*\\b|\\ben vez de (?:pagar|contratar|llamar)\\b"
+    },
+    {
+      "id": 5,
+      "name": "Colapso de tiempo",
+      "template": "Esto antes me tomaba {mucho tiempo}. Ahora toma {poco}.",
+      "example": "Programar una casa me tomaba tres días. Ahora la dejo lista en una tarde.",
+      "on_screen": "3 DÍAS -> 1 TARDE",
+      "best_for": "Videos de proceso donde la recompensa es la velocidad. Se lee al instante en pantalla.",
+      "trap": "Una proporción que nadie cree. De 40 horas a 4 segundos se toma como mentira aunque sea cierto.",
+      "match": "\\b(?:antes )?me (?:tomaba|tardaba|llevaba)\\b|\\bahora (?:me )?(?:toma|tarda|lleva)\\b|\\b(?:toma|tarda|lleva) (?:solo )?\\d+\\s*(?:seg|segundos?|min|minutos?|horas?)"
+    },
+    {
+      "id": 6,
+      "name": "El recibo",
+      "template": "Hice {algo} durante {N días}. Estos son los números reales.",
+      "example": "Dejé las cámaras grabando 30 días con IA activada. Estas son las falsas alarmas reales.",
+      "on_screen": "30 DÍAS. NÚMEROS REALES.",
+      "best_for": "Experimentos. Va con una grabación de pantalla del dashboard real, que es todo el valor.",
+      "trap": "No mostrar la pantalla. Un video de números sin pantalla es solo una afirmación.",
+      "match": "\\b(?:durante|por)\\s+\\d+\\s+(?:d[ií]as?|semanas?|mes(?:es)?|a[ñn]os?)\\b|\\b(?:estos|aqu[ií] est[aá]n) (?:son )?(?:los|mis) n[uú]meros\\b|\\b(?:estos|estas) son (?:los|las|mis)\\b[^.!?]*\\breal(?:es)?\\b"
+    },
+    {
+      "id": 7,
+      "name": "Mal hecho, bien hecho",
+      "template": "Estás haciendo {algo} mal, y no es tu culpa. {La solución}.",
+      "example": "Estás poniendo el router mal, y no es tu culpa. El instalador lo dejó dentro del clóset.",
+      "on_screen": "TU ROUTER ESTÁ MAL PUESTO",
+      "best_for": "Enseñar. La parte de 'no es tu culpa' evita que suene a insulto, que es lo que mata a este.",
+      "trap": "Saltarse la absolución. 'Lo estás haciendo mal' solo hace que la gente se vaya en vez de aprender.",
+      "match": "\\b(?:el |un )?(?:gran |mayor )?error (?:m[aá]s )?(?:com[uú]n|que)\\b|\\best[aá]s? (?:haciendo|poniendo|usando|instalando)\\b[^.!?]*\\bmal\\b|\\blo (?:est[aá]s|est[aá]n) haciendo mal\\b"
+    },
+    {
+      "id": 8,
+      "name": "Desde adentro",
+      "template": "Pasé {N años} {dentro del tema}. Esto es lo que nunca decíamos.",
+      "example": "Llevo 12 años instalando domótica en Panamá. Esto es lo que ningún integrador pone en la cotización.",
+      "on_screen": "12 AÑOS ADENTRO",
+      "best_for": "Autoridad sin diapositiva de credenciales. Solo funciona si los años son reales.",
+      "trap": "Prometer un secreto y entregar el folleto. Los comentarios no perdonan este.",
+      "match": "\\b(?:pas[eé]|llevo|trabaj[eé]|tengo)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*a[ñn]os\\b|\\bnunca (?:decimos|dec[ií]amos|contamos|mostramos)\\b|\\bning[uú]n \\w+ (?:pone|te dice)\\b"
+    },
+    {
+      "id": 9,
+      "name": "Róbate esto",
+      "template": "Róbate esto {recurso}. Me tomó {tiempo} dejarlo bien.",
+      "example": "Róbate esta lista de 5 preguntas para tu integrador. Me tomó 50 proyectos armarla.",
+      "on_screen": "RÓBATE ESTO",
+      "best_for": "Guardados y envíos, las dos métricas que más mueven el alcance.",
+      "trap": "Que el recurso no esté en pantalla. Si no pueden hacerle captura, no hay nada que robar.",
+      "match": "^\\s*(?:r[oó]bate|roba|copia)\\b|\\b(?:r[oó]bate|copia) (?:esto|esta|este|estas|estos|mi)\\b|^\\s*(?:aqu[ií] est[aá]|esta es) (?:la|mi) (?:lista|plantilla|f[oó]rmula) exacta\\b"
+    },
+    {
+      "id": 10,
+      "name": "Si te pasa esto, mira",
+      "template": "Si tú {situación específica}, estos {segundos} lo arreglan.",
+      "example": "Si tu Wi-Fi se cae todas las noches a la misma hora, los próximos 40 segundos lo arreglan.",
+      "on_screen": "¿EL WI-FI SE CAE DE NOCHE?",
+      "best_for": "Filtrar fuerte. Se queda menos gente, y los que se quedan son los que compran.",
+      "trap": "Una situación tan amplia que no filtra a nadie. 'Si quieres crecer' no es una situación.",
+      "match": "^\\s*si (?:t[uú]|tu|tus|usted|su|sus|tienes|vives|eres|est[aá]s|yo|mi)\\b"
+    },
+    {
+      "id": 11,
+      "name": "Lista con favorito",
+      "template": "{N} {cosas} que {resultado}. La número {k} es la que nadie usa.",
+      "example": "Cinco errores al instalar cámaras. El número cuatro lo veo en casi todas las casas.",
+      "on_screen": "5 ERRORES. EL #4 ES EL PEOR.",
+      "best_for": "Retención en el medio: nombrar un favorito da razón para quedarse después del tres.",
+      "trap": "N mayor a siete. Nadie cree que tengas nueve buenas, y no las tienes.",
+      "match": "^\\s*\\d+\\s+\\w+|\\b(?:el|la) n[uú]mero \\d+\\b|\\b(?:el|la) n[uú]mero (?:uno|dos|tres|cuatro|cinco|seis|siete)\\b|^\\s*(?:tres|cuatro|cinco|siete|diez)\\s+\\w+"
+    },
+    {
+      "id": 12,
+      "name": "La objeción",
+      "template": "\"{Objeción tal como la dicen}.\" Bien. Esta es la versión que igual funciona.",
+      "example": "\"La domótica es solo para casas de millones.\" Bien. Esta es la versión de $800 que igual funciona.",
+      "on_screen": "\"ES SOLO PARA MILLONARIOS\"",
+      "best_for": "Venderle a quien ya dijo que no una vez.",
+      "trap": "Inventar la objeción. Sácala textual de un DM o un comentario, con los errores incluidos.",
+      "match": "^\\s*[\\\"“'«][^\\\"”'»]{5,120}[\\\"”'»][,.]?\\s*(?:bien|ok|vale|claro|perfecto|aqu[ií]|entonces)"
+    },
+    {
+      "id": 13,
+      "name": "Antes y después en pantalla",
+      "template": "{Muestra lo viejo}. {Muestra lo nuevo}. {Una frase sobre la palanca}.",
+      "example": "Así estaba el rack en marzo. Así está hoy. Solo cambié el patch panel.",
+      "on_screen": "MARZO  /  HOY",
+      "best_for": "Todo lo visual. El corte entre las dos tomas es el gancho, las palabras son secundarias.",
+      "trap": "Tres palancas. Nombra una sola cosa que cambió o la transformación deja de ser creíble.",
+      "match": "\\b(?:as[ií]|esto) (?:estaba|era)\\b[^.!?]*[.!?]\\s*(?:as[ií]|esto) (?:est[aá]|es)\\b|\\bantes\\b[^.!?]*\\bdespu[eé]s\\b"
+    },
+    {
+      "id": 14,
+      "name": "El llamado",
+      "template": "{Grupo específico}, esto es lo que llevas tiempo ignorando.",
+      "example": "Dueños de casa en Costa del Este: esto es lo que tu alarma no está vigilando.",
+      "on_screen": "COSTA DEL ESTE",
+      "best_for": "Recortar una audiencia amplia a la que convierte. Sube la tasa de envíos porque se etiquetan entre ellos.",
+      "trap": "Un grupo tan grande que no es un llamado. 'Emprendedores' no es un grupo.",
+      "match": "^\\s*(?:todos los|todas las|cualquier)\\s+\\w+|^\\s*(?:due[ñn]os|propietarios|arquitectos|constructores|expats|administradores)\\b[^,:]{0,40}[,:]|^\\s*(?:atenci[oó]n|ojo)\\b"
+    },
+    {
+      "id": 15,
+      "name": "El historial de fracasos",
+      "template": "Mis primeros {N} {intentos} no hicieron nada. Esto cambió en el {N+1}.",
+      "example": "Mis primeras 20 instalaciones de Wi-Fi tuvieron quejas. La 21 no, y cambié una sola cosa.",
+      "on_screen": "20 QUEJAS, LUEGO ESTO",
+      "best_for": "La gente que está empezando, que es la mayoría del público. Muchos comentarios.",
+      "trap": "Hacer que el cambio suene a suerte. Si la respuesta es 'tuve suerte', no hay video.",
+      "match": "\\bmis primer[oa]s\\s+\\d+\\b|\\b(?:primer[oa]s)\\s+\\d+\\s+(?:reels?|videos?|posts?|clientes?|meses|instalaciones|proyectos)\\b"
+    },
+    {
+      "id": 16,
+      "name": "La pregunta textual",
+      "template": "\"{Pregunta exactamente como la hicieron}\". Me la hacen cada semana.",
+      "example": "\"¿Cuánto cuesta automatizar un apartamento?\" Me lo preguntan cada semana.",
+      "on_screen": "ME LO PREGUNTAN CADA SEMANA",
+      "best_for": "Búsqueda. Una pregunta escrita como la escribe la gente es lo que el buscador de Instagram compara.",
+      "trap": "Arreglar la pregunta. El valor está en que son sus palabras, con errores y todo.",
+      "match": "^\\s*[\\\"“'«]?¿\\s*(?:c[oó]mo|qu[eé]|por qu[eé]|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nto|cu[aá]nta|puedo|debo|vale|sirve|es|hay)\\b[^?]{3,110}\\?"
+    },
+    {
+      "id": 17,
+      "name": "Cara a cara",
+      "template": "{A} contra {B}. Usé los dos {tiempo} y uno no tuvo ni chance.",
+      "example": "Control4 contra Savant. Instalé los dos este año y uno no tuvo ni chance.",
+      "on_screen": "CONTROL4 vs SAVANT",
+      "best_for": "Comentarios. La gente llega con una opinión ya tomada, que es justo el punto.",
+      "trap": "No elegir. Una comparación con final diplomático es un video sin final.",
+      "match": "\\b(?:vs\\.?|versus|contra)\\b|\\bdiferencias? entre\\b|\\b(?:cu[aá]l es mejor|qu[eé] es mejor)\\b"
+    },
+    {
+      "id": 18,
+      "name": "Demo en frío",
+      "template": "{Empieza en plena acción.} Mira lo que hace esto.",
+      "example": "Mira lo que pasa cuando toco este botón a las 6 de la tarde.",
+      "on_screen": "MIRA ESTO",
+      "best_for": "Grabaciones de pantalla y todo con resultado visible. Sin preparación, la mano ya se está moviendo.",
+      "trap": "Un resultado que tarda doce segundos en llegar. Si es lento, corta al resultado y muestra la espera después.",
+      "match": "^\\s*mir(?:a|en|e) (?:lo que|esto|c[oó]mo)\\b|^\\s*(?:d[eé]jame|deja que te) (?:mostrar|ense[ñn]ar)\\b"
+    },
+    {
+      "id": 19,
+      "name": "La fecha límite",
+      "template": "{Algo} cambia el {fecha}. Haz {acción} antes.",
+      "example": "La temporada de lluvias empieza en mayo. Revisa los supresores de picos antes.",
+      "on_screen": "ANTES DE MAYO",
+      "best_for": "Urgencia real. Cambios de plataforma, temporadas, regulaciones.",
+      "trap": "Urgencia fabricada. Una fecha falsa y todas las siguientes pierden valor.",
+      "match": "\\bantes (?:de que|del?|que)\\b[^.!?]*\\b(?:cambi\\w+|termin\\w+|empie\\w+|venz\\w+|llegue\\w*)\\b|\\bcambia el\\b|\\bpara (?:el )?20\\d\\d\\b|\\b(?:empieza|cambia|termina|vence)\\s+(?:en|el)\\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|\\d)"
+    },
+    {
+      "id": 20,
+      "name": "Permiso",
+      "template": "No necesitas {lo que todos dicen que necesitas}.",
+      "example": "No necesitas cablear toda la casa. Necesitas un buen punto de acceso por piso.",
+      "on_screen": "NO NECESITAS CABLEAR TODO",
+      "best_for": "Alivio. Muchos guardados, porque quita un bloqueo en vez de sumar una tarea.",
+      "trap": "Quitar el bloqueo y no poner nada en su lugar. La segunda mitad es todo el video.",
+      "match": "\\bno (?:necesitas|necesita|ocupas|tienes que)\\b|\\bdeja de (?:intentar|preocuparte)\\b"
+    },
+    {
+      "id": 21,
+      "name": "Empezar a mitad de frase",
+      "template": "{...y ahí fue cuando {el giro}.}",
+      "example": "...y ahí fue cuando el cliente pidió que le devolviéramos el dinero. Tres días después de aprobarlo.",
+      "on_screen": "PIDIÓ SU DINERO",
+      "best_for": "Historias. Empezar a mitad de escena hace sentir que llegaste tarde, y eso es razón para quedarse.",
+      "trap": "No volver a llenar el hueco. Entrega el contexto antes del segundo ocho o parece un error.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:y (?:ah[ií]|entonces) (?:fue cuando|es cuando)|entonces (?:[eé]l|ella|ellos) (?:dijo|pregunt[oó]))\\b|^\\s*(?:eh|este)\\b"
+    },
+    {
+      "id": 22,
+      "name": "Volteo de refrán",
+      "template": "{Refrán conocido, al revés.}",
+      "example": "Lo barato no sale caro. Lo mal instalado sí.",
+      "on_screen": "LO BARATO NO SALE CARO",
+      "best_for": "Comentarios. El espectador tiene que parar a ver si escuchó bien.",
+      "trap": "Voltear un refrán que nadie dice. El original tiene que ser un reflejo, o el volteo es solo una frase.",
+      "match": "^\\s*[\\wáéíóúñ][\\wáéíóúñ' ]{2,34}\\b(?:no )?(?:sale|salen|gana|ganan|pierde|pierden|es|son)\\s+(?:caro|barato|primero|[uú]ltimo|mejor|peor|sobrevalorad[oa]|subestimad[oa])\\b"
+    },
+    {
+      "id": 23,
+      "name": "La estadística",
+      "template": "{N}% de {grupo} {dato sorprendente}.",
+      "example": "El 70% de las cámaras que reviso están grabando con la contraseña de fábrica.",
+      "on_screen": "70% CON CLAVE DE FÁBRICA",
+      "best_for": "Envíos. Un número que una persona puede repetir en la cena se lo mandan a alguien.",
+      "trap": "Una estadística sin fuente. Di de dónde salió en el video o no la uses.",
+      "match": "^\\s*(?:el\\s+)?\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+de\\b|\\b\\d+\\s+de\\s+cada\\s+\\d+\\b"
+    },
+    {
+      "id": 24,
+      "name": "La revelación",
+      "template": "Este es el nuevo {objeto}.",
+      "example": "Este es el nuevo teclado de Lutron, y arregla lo único que no me gustaba.",
+      "on_screen": "EL NUEVO",
+      "best_for": "Todo lo físico o visual. El objeto es el gancho y las palabras son sus subtítulos.",
+      "trap": "Mostrar el objeto sin decir qué cambia. Una revelación sin nada en juego es un anuncio.",
+      "match": "^\\s*(?:bueno,?\\s+)?(?:este|esta|estos|estas|aqu[ií]) (?:es|son|est[aá]n?)\\s+(?:el|la|los|las|mi)?\\s*nuev[oa]s?\\b|^\\s*(?:este|esta) (?:nuev[oa]|peque[ñn][oa])\\b"
+    },
+    {
+      "id": 25,
+      "name": "El resultado de otro",
+      "template": "Hubo un {persona} que {resultado} en {tiempo}.",
+      "example": "Tengo un cliente que bajó su factura de luz 18% en tres meses.",
+      "on_screen": "-18% EN LA FACTURA",
+      "best_for": "Prueba cuando el usuario todavía no tiene su propio número. La tercera persona vale si es verdad.",
+      "trap": "Sin nombre y sin enlace. Un milagro anónimo es un rumor.",
+      "match": "\\b(?:hubo|hay|tengo|tuve) (?:un|una|este|esta)\\s+(?:cliente|amigo|amiga|chico|chica|due[ñn]o|due[ñn]a|se[ñn]or|se[ñn]ora|arquitecto)\\b|\\b(?:un|una) (?:cliente|amigo|amiga) (?:que|m[ií]o|m[ií]a)\\b"
+    },
+    {
+      "id": 26,
+      "name": "El superlativo",
+      "template": "La forma más {rápida / barata / única} de {algo} es {respuesta}.",
+      "example": "La forma más barata de proteger tus equipos es un UPS de $90.",
+      "on_screen": "LO MÁS BARATO",
+      "best_for": "Videos de una sola idea, sin historia. Es la forma más común y la más fácil de escribir mal.",
+      "trap": "Un superlativo con respuesta blanda. Si la segunda mitad es 'constancia', no dijiste nada.",
+      "match": "^\\s*(?:la|el|lo)\\s+(?:mejor|peor|[uú]nic[oa]|m[aá]s (?:r[aá]pid[oa]|f[aá]cil|barat[oa]|important[e]|grande))\\b|\\b(?:la|el) (?:forma|manera) m[aá]s \\w+ de\\b|\\bla [uú]nica forma de\\b"
+    }
+  ],
+  "classify_order": [
+    1,
+    23,
+    5,
+    4,
+    3,
+    15,
+    20,
+    7,
+    9,
+    26,
+    25,
+    24,
+    18,
+    17,
+    8,
+    6,
+    16,
+    12,
+    10,
+    2,
+    13,
+    19,
+    21,
+    22,
+    11,
+    14
+  ]
+}

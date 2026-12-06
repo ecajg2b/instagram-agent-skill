@@ -1,0 +1,846 @@
+{
+  "version": "1.0-es",
+  "note": "Léxico en español para humanize.py y detect.py (--lang es). Los reemplazos son español neutro y mantienen la oración gramatical. El bloque final de phrases es específico de Instagram. Edítalo libremente: está pensado para que sea tuyo. Las entradas más largas van primero porque se aplican en orden.",
+  "invisible": [
+    {
+      "cp": "U+200B",
+      "name": "ZERO WIDTH SPACE",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200C",
+      "name": "ZERO WIDTH NON-JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200D",
+      "name": "ZERO WIDTH JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+2060",
+      "name": "WORD JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+FEFF",
+      "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00AD",
+      "name": "SOFT HYPHEN",
+      "action": "delete"
+    },
+    {
+      "cp": "U+180E",
+      "name": "MONGOLIAN VOWEL SEPARATOR",
+      "action": "delete"
+    },
+    {
+      "cp": "U+061C",
+      "name": "ARABIC LETTER MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200E",
+      "name": "LEFT-TO-RIGHT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200F",
+      "name": "RIGHT-TO-LEFT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+E0000-U+E007F",
+      "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00A0",
+      "name": "NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+202F",
+      "name": "NARROW NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2009",
+      "name": "THIN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2007",
+      "name": "FIGURE SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2003",
+      "name": "EM SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2002",
+      "name": "EN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2063",
+      "name": "INVISIBLE SEPARATOR",
+      "action": "delete"
+    }
+  ],
+  "typographic": [
+    {
+      "from": "—",
+      "name": "EM DASH",
+      "to": ", "
+    },
+    {
+      "from": "–",
+      "name": "EN DASH",
+      "to": "-"
+    },
+    {
+      "from": "‘",
+      "name": "LEFT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "’",
+      "name": "RIGHT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "“",
+      "name": "LEFT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "”",
+      "name": "RIGHT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "…",
+      "name": "HORIZONTAL ELLIPSIS",
+      "to": "..."
+    },
+    {
+      "from": "′",
+      "name": "PRIME",
+      "to": "'"
+    },
+    {
+      "from": "·",
+      "name": "MIDDLE DOT",
+      "to": "-"
+    },
+    {
+      "from": "•",
+      "name": "BULLET",
+      "to": "-"
+    },
+    {
+      "from": "→",
+      "name": "RIGHTWARDS ARROW",
+      "to": "->"
+    }
+  ],
+  "words": [
+    {
+      "find": "sumergirnos en",
+      "replace": "ver",
+      "family": "verbs"
+    },
+    {
+      "find": "adentrarnos en",
+      "replace": "ver",
+      "family": "verbs"
+    },
+    {
+      "find": "profundizar en",
+      "replace": "ver",
+      "family": "verbs"
+    },
+    {
+      "find": "potenciar",
+      "replace": "mejorar",
+      "family": "verbs"
+    },
+    {
+      "find": "potencian",
+      "replace": "mejoran",
+      "family": "verbs"
+    },
+    {
+      "find": "potencia tu",
+      "replace": "mejora tu",
+      "family": "verbs"
+    },
+    {
+      "find": "revolucionar",
+      "replace": "cambiar",
+      "family": "verbs"
+    },
+    {
+      "find": "revoluciona",
+      "replace": "cambia",
+      "family": "verbs"
+    },
+    {
+      "find": "transformar",
+      "replace": "cambiar",
+      "family": "verbs"
+    },
+    {
+      "find": "transforma",
+      "replace": "cambia",
+      "family": "verbs"
+    },
+    {
+      "find": "elevar",
+      "replace": "mejorar",
+      "family": "verbs"
+    },
+    {
+      "find": "eleva",
+      "replace": "mejora",
+      "family": "verbs"
+    },
+    {
+      "find": "empoderar",
+      "replace": "ayudar",
+      "family": "verbs"
+    },
+    {
+      "find": "empodera",
+      "replace": "ayuda",
+      "family": "verbs"
+    },
+    {
+      "find": "fomentar",
+      "replace": "crear",
+      "family": "verbs"
+    },
+    {
+      "find": "resaltar",
+      "replace": "mostrar",
+      "family": "verbs"
+    },
+    {
+      "find": "subrayar",
+      "replace": "mostrar",
+      "family": "verbs"
+    },
+    {
+      "find": "aprovechar al máximo",
+      "replace": "usar bien",
+      "family": "verbs"
+    },
+    {
+      "find": "desbloquear",
+      "replace": "abrir",
+      "family": "verbs"
+    },
+    {
+      "find": "desbloquea",
+      "replace": "abre",
+      "family": "verbs"
+    },
+    {
+      "find": "crucial",
+      "replace": "importante",
+      "family": "adjectives"
+    },
+    {
+      "find": "es fundamental",
+      "replace": "importa",
+      "family": "adjectives"
+    },
+    {
+      "find": "es vital",
+      "replace": "importa",
+      "family": "adjectives"
+    },
+    {
+      "find": "innovador",
+      "replace": "nuevo",
+      "family": "adjectives"
+    },
+    {
+      "find": "innovadora",
+      "replace": "nueva",
+      "family": "adjectives"
+    },
+    {
+      "find": "innovadores",
+      "replace": "nuevos",
+      "family": "adjectives"
+    },
+    {
+      "find": "innovadoras",
+      "replace": "nuevas",
+      "family": "adjectives"
+    },
+    {
+      "find": "revolucionario",
+      "replace": "nuevo",
+      "family": "adjectives"
+    },
+    {
+      "find": "revolucionaria",
+      "replace": "nueva",
+      "family": "adjectives"
+    },
+    {
+      "find": "de vanguardia",
+      "replace": "moderno",
+      "family": "adjectives"
+    },
+    {
+      "find": "de última generación",
+      "replace": "nuevo",
+      "family": "adjectives"
+    },
+    {
+      "find": "robusto",
+      "replace": "sólido",
+      "family": "adjectives"
+    },
+    {
+      "find": "robusta",
+      "replace": "sólida",
+      "family": "adjectives"
+    },
+    {
+      "find": "y sin fisuras",
+      "replace": "",
+      "family": "adjectives"
+    },
+    {
+      "find": "sin fisuras",
+      "replace": "",
+      "family": "adjectives"
+    },
+    {
+      "find": "asombroso",
+      "replace": "bueno",
+      "family": "adjectives"
+    },
+    {
+      "find": "asombrosa",
+      "replace": "buena",
+      "family": "adjectives"
+    },
+    {
+      "find": "fascinante",
+      "replace": "interesante",
+      "family": "adjectives"
+    },
+    {
+      "find": "apasionante",
+      "replace": "interesante",
+      "family": "adjectives"
+    },
+    {
+      "find": "inigualable",
+      "replace": "único",
+      "family": "adjectives"
+    },
+    {
+      "find": "excepcional",
+      "replace": "muy bueno",
+      "family": "adjectives"
+    },
+    {
+      "find": "de manera significativa",
+      "replace": "mucho",
+      "family": "adjectives"
+    },
+    {
+      "find": "significativamente",
+      "replace": "mucho",
+      "family": "adjectives"
+    },
+    {
+      "find": "de manera eficiente",
+      "replace": "bien",
+      "family": "adjectives"
+    },
+    {
+      "find": "de forma efectiva",
+      "replace": "bien",
+      "family": "adjectives"
+    },
+    {
+      "find": "sin esfuerzo",
+      "replace": "fácil",
+      "family": "adjectives"
+    },
+    {
+      "find": "un testimonio de",
+      "replace": "una prueba de",
+      "family": "nouns"
+    },
+    {
+      "find": "ecosistema",
+      "replace": "sistema",
+      "family": "nouns"
+    },
+    {
+      "find": "sinergia",
+      "replace": "trabajo conjunto",
+      "family": "nouns"
+    },
+    {
+      "find": "un cambio de paradigma",
+      "replace": "un cambio",
+      "family": "nouns"
+    },
+    {
+      "find": "paradigma",
+      "replace": "modelo",
+      "family": "nouns"
+    },
+    {
+      "find": "un rico tapiz de",
+      "replace": "muchos",
+      "family": "nouns"
+    },
+    {
+      "find": "cambio de juego",
+      "replace": "cambio grande",
+      "family": "nouns"
+    },
+    {
+      "find": "un antes y un después",
+      "replace": "un cambio",
+      "family": "nouns"
+    },
+    {
+      "find": "soluciones integrales",
+      "replace": "soluciones completas",
+      "family": "nouns"
+    },
+    {
+      "find": "asimismo",
+      "replace": "también",
+      "family": "connectives"
+    },
+    {
+      "find": "por consiguiente",
+      "replace": "así que",
+      "family": "connectives"
+    },
+    {
+      "find": "no obstante",
+      "replace": "pero",
+      "family": "connectives"
+    },
+    {
+      "find": "cabe destacar que",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "cabe mencionar que",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "cabe destacar",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "es importante destacar que",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "es importante señalar que",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "vale la pena mencionar que",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "sin lugar a dudas",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "sin duda alguna",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "en última instancia",
+      "replace": "al final",
+      "family": "connectives"
+    },
+    {
+      "find": "con el fin de",
+      "replace": "para",
+      "family": "connectives"
+    },
+    {
+      "find": "a fin de",
+      "replace": "para",
+      "family": "connectives"
+    },
+    {
+      "find": "en aras de",
+      "replace": "para",
+      "family": "connectives"
+    },
+    {
+      "find": "en el ámbito de",
+      "replace": "en",
+      "family": "connectives"
+    },
+    {
+      "find": "en materia de",
+      "replace": "en",
+      "family": "connectives"
+    },
+    {
+      "find": "dicho esto",
+      "replace": "",
+      "family": "connectives"
+    }
+  ],
+  "phrases": [
+    {
+      "find": "en el vertiginoso mundo de",
+      "replace": "en",
+      "family": "openers"
+    },
+    {
+      "find": "en el dinámico mundo de",
+      "replace": "en",
+      "family": "openers"
+    },
+    {
+      "find": "en un mundo cada vez más conectado",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "en la era digital actual",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "en la era digital",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "en el mundo actual",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "en el mundo de hoy",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "en el panorama actual",
+      "replace": "hoy",
+      "family": "openers"
+    },
+    {
+      "find": "imagina un mundo donde",
+      "replace": "imagina que",
+      "family": "openers"
+    },
+    {
+      "find": "sin más preámbulos",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "vamos a sumergirnos en",
+      "replace": "veamos",
+      "family": "openers"
+    },
+    {
+      "find": "vamos a sumergirnos",
+      "replace": "veamos",
+      "family": "openers"
+    },
+    {
+      "find": "abróchate el cinturón",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "lleva tu hogar al siguiente nivel",
+      "replace": "mejora tu casa",
+      "family": "openers"
+    },
+    {
+      "find": "llevar tu hogar al siguiente nivel",
+      "replace": "mejorar tu casa",
+      "family": "openers"
+    },
+    {
+      "find": "al siguiente nivel",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "desbloquea todo su potencial",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "todo su potencial",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "la combinación perfecta de",
+      "replace": "",
+      "family": "nouns"
+    },
+    {
+      "find": "el aliado perfecto",
+      "replace": "una buena opción",
+      "family": "nouns"
+    },
+    {
+      "find": "la clave del éxito",
+      "replace": "lo que funciona",
+      "family": "nouns"
+    },
+    {
+      "find": "marca la diferencia",
+      "replace": "ayuda",
+      "family": "nouns"
+    },
+    {
+      "find": "hace la diferencia",
+      "replace": "ayuda",
+      "family": "nouns"
+    },
+    {
+      "find": "no te lo puedes perder",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "y lo mejor de todo",
+      "replace": "y",
+      "family": "connectives"
+    },
+    {
+      "find": "y eso no es todo",
+      "replace": "",
+      "family": "connectives"
+    },
+    {
+      "find": "en resumen",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "en conclusión",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "en definitiva",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "en el video de hoy",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "en este video",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "en el reel de hoy",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "hoy les traigo",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "esto lo cambió todo",
+      "replace": "esto funcionó",
+      "family": "openers"
+    },
+    {
+      "find": "el resto es historia",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "sígueme para más",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "síguenos para más",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "dale like si",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "comenta abajo",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "déjame tu comentario",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "déjanos tu comentario",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "guarda este post",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "guárdalo para después",
+      "replace": "",
+      "family": "closers"
+    },
+    {
+      "find": "el algoritmo ama",
+      "replace": "Instagram empuja",
+      "family": "nouns"
+    }
+  ],
+  "structures": [
+    {
+      "id": "no-solo",
+      "regex": "(?i)\\bno (?:es )?(?:solo|sólo|solamente) [^.!?\\n]{2,60}[,.;] (?:es|sino)\\b",
+      "name": "\"No es solo X, es Y\"",
+      "fix": "Di lo que de verdad quieres decir. Borra la mitad de la preparación."
+    },
+    {
+      "id": "no-solo-sino",
+      "regex": "(?i)\\bno (?:solo|sólo|solamente)\\b[^.!?\\n]{2,80}\\bsino (?:también|que)\\b",
+      "name": "\"No solo X sino también Y\"",
+      "fix": "Sepáralo en dos oraciones o quita la mitad más débil."
+    },
+    {
+      "id": "no-se-trata",
+      "regex": "(?i)\\bno se trata de [^.!?\\n]{2,60}[.,;] se trata de\\b",
+      "name": "\"No se trata de X. Se trata de Y.\"",
+      "fix": "Empieza por Y. El giro es lo que delata."
+    },
+    {
+      "id": "el-resultado",
+      "regex": "(?im)^\\s*¿?\\s*(?:el resultado|lo mejor|la clave|el truco|la trampa)\\?\\s*$",
+      "name": "Pregunta retórica de una línea",
+      "fix": "Responde en la misma oración en vez de montar la revelación."
+    },
+    {
+      "id": "esto-aprendi",
+      "regex": "(?i)\\b(?:esto es|aquí está|he aquí) lo que aprend[ií]\\b",
+      "name": "\"Esto es lo que aprendí\"",
+      "fix": "Di la lección. Sáltate el anuncio."
+    },
+    {
+      "id": "triad",
+      "regex": "(?i)\\b\\w+, \\w+ y \\w+\\.",
+      "name": "Triada de tres",
+      "fix": "Dos o cuatro. Tres es el ritmo por defecto del modelo."
+    },
+    {
+      "id": "rocket",
+      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1✨\\U0001F3AF]",
+      "name": "Emoji de cohete / fuego / foco / brillo / diana",
+      "fix": "Un emoji como máximo, y que no sea uno de estos cinco."
+    },
+    {
+      "id": "hashtag-wall",
+      "regex": "(?:#\\w+[ \\t]*){5,}",
+      "name": "Muro de hashtags (5+)",
+      "fix": "Tres hashtags y ya."
+    },
+    {
+      "id": "como-ia",
+      "regex": "(?i)\\bcomo (?:una )?(?:ia|inteligencia artificial|modelo de lenguaje)\\b",
+      "name": "Autorreferencia del modelo",
+      "fix": "Borra la oración."
+    },
+    {
+      "id": "en-resumen",
+      "regex": "(?im)^\\s*(?:en resumen|en conclusión|en definitiva|para concluir|para resumir)\\b",
+      "name": "Cierre de ensayo",
+      "fix": "Un post no necesita párrafo de conclusión."
+    },
+    {
+      "id": "engagement-bait",
+      "regex": "(?i)¿\\s*(?:estás de acuerdo|qué opinas|qué piensas|quién más)[^?\\n]*\\?\\s*$",
+      "name": "Pregunta de enganche genérica",
+      "fix": "Pregunta algo que solo tú podrías preguntar, sobre lo que acabas de decir."
+    },
+    {
+      "id": "alguna-vez",
+      "regex": "(?im)^\\s*¿\\s*alguna vez te has preguntado\\b",
+      "name": "\"¿Alguna vez te has preguntado...?\"",
+      "fix": "Abre con la respuesta, no con la pregunta."
+    },
+    {
+      "id": "stop-scroll",
+      "regex": "(?im)^\\s*(?:deja de (?:hacer )?scroll|no (?:hagas|des) scroll|espera,? no (?:te vayas|deslices))\\b",
+      "name": "Apertura \"deja de hacer scroll\"",
+      "fix": "Lo que detiene el scroll tiene que ser la afirmación misma."
+    },
+    {
+      "id": "in-this-video",
+      "regex": "(?i)\\b(?:en (?:este|el) (?:video|reel|post)(?: de hoy)?|hoy (?:te|les) voy a (?:mostrar|enseñar)|(?:te|les) voy a (?:mostrar|enseñar) c[oó]mo)\\b",
+      "name": "Preámbulo de video (\"en este video te voy a enseñar\")",
+      "fix": "Bórralo y empieza por lo que prometes. Los dos primeros segundos deciden el reel."
+    },
+    {
+      "id": "emoji-bullets",
+      "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
+      "name": "Lista con emojis de viñeta",
+      "fix": "Usa guion o salto de línea. Las viñetas con emoji son lo que más huele a plantilla."
+    },
+    {
+      "id": "caps-shout",
+      "regex": "\\b[A-ZÁÉÍÓÚÑ]{3,}\\b(?:\\s+\\b[A-ZÁÉÍÓÚÑ]{3,}\\b){2,}",
+      "name": "Tres o más palabras en mayúsculas seguidas",
+      "fix": "Las mayúsculas son volumen, no resaltador. Una palabra, máximo."
+    },
+    {
+      "id": "follow-bait",
+      "regex": "(?i)\\b(?:s[ií]gue(?:me|nos) para m[aá]s|etiqueta a (?:alguien|un amigo)|dale (?:like|doble tap) si|comp[aá]rtelo si|comenta (?:abajo )?si)\\b",
+      "name": "Pedido reflejo de seguir o etiquetar",
+      "fix": "Pide la única acción que este post se gana."
+    }
+  ]
+}

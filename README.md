@@ -1,3 +1,5 @@
+> **Fork (ecajg2b):** adds a Spanish mode (`--lang es`) to all six scripts. English is the default and unchanged. See [LANG.md](LANG.md).
+
 # The Instagram agent skill
 
 Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no

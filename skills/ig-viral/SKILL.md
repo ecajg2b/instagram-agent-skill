@@ -12,6 +12,8 @@ description: >-
 
 # ig-viral
 
+Spanish captions, scripts or hooks: add `--lang es` to the scripts here. See LANG.md at the repo root.
+
 The research skill. Everything else in this pack writes; this one goes and
 looks. Run it monthly, not daily. Formulas last a season.
 
