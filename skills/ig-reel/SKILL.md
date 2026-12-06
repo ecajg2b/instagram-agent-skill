@@ -22,6 +22,8 @@ python3 hookscore.py --hook "one line"      # score a single one
 python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 ```
 
+Spanish hooks or scripts: add `--lang es` to both scripts and read `hooks.es.json` instead of `hooks.json` (same 26 formulas, same ids). See LANG.md at the repo root.
+
 ## Before you write
 
 1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice

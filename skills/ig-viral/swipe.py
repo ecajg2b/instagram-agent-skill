@@ -39,8 +39,10 @@ WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 try:                                              # optional: score the hooks too
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
     from hookscore import run as score_hook       # noqa: E402
+    from hookscore import set_lang as hook_lang   # noqa: E402
 except Exception:                                 # ig-viral copied on its own
-    score_hook = None
+    score_hook = hook_lang = None
+HOOKS_ES = os.path.join(HERE, "..", "ig-reel", "hooks.es.json")
 
 
 def load_formulas(path):
@@ -174,11 +176,20 @@ def to_markdown(a):
 def main():
     ap = argparse.ArgumentParser(description="Rank collected reels by outlier multiple.")
     ap.add_argument("input", nargs="?", default="-", help="TSV file, or - for stdin")
-    ap.add_argument("--hooks", default=HOOKS, help="path to ig-reel/hooks.json")
+    ap.add_argument("--hooks", help="path to ig-reel/hooks.json (hooks.es.json with --lang es)")
+    ap.add_argument("--lang", choices=["en", "es"], default="en",
+                    help="language of the collected hooks (default en, same as upstream)")
     ap.add_argument("--out", help="also write the swipe file as markdown here")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
+    if not args.hooks:
+        args.hooks = HOOKS_ES if args.lang == "es" else HOOKS
+    if args.lang == "es":
+        global WORD_RE
+        WORD_RE = re.compile(r"[\w$%'’-]+")
+        if hook_lang:
+            hook_lang("es")
     rows = read_rows(args.input)
     if not rows:
         print("no usable rows. Need a tab-separated file with at least views and hook.",

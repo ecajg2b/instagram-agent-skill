@@ -42,6 +42,25 @@ MAX_BEAT = 4.0           # seconds on one idea with no change on screen.
 ABSTRACT_RUN = 3         # beats in a row with nothing checkable in them.
 
 
+def set_lang(lang="en"):
+    """Fork (ecajg2b): Spanish words, names and stopwords. en = upstream.
+    Measure your own --wpm in Spanish; 165 is the English default."""
+    global WORD_RE, CONCRETE_RE, STOPWORDS
+    if lang == "en":
+        return
+    WORD_RE = re.compile(r"[\w$%'’-]+")
+    CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\\b[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}\\b", re.MULTILINE)
+    STOPWORDS = {
+        "el", "la", "los", "las", "un", "una", "unos", "unas", "y", "o", "pero",
+        "si", "de", "del", "a", "al", "en", "por", "para", "con", "que", "este",
+        "esta", "esto", "eso", "es", "son", "fue", "era", "ser", "estar", "tu",
+        "tus", "te", "ti", "yo", "mi", "mis", "me", "nos", "nosotros", "ellos",
+        "ellas", "el", "ella", "se", "lo", "le", "les", "ya", "solo", "no", "sí",
+        "hacer", "hizo", "tiene", "tengo", "hay", "puede", "como", "más", "muy",
+        "todo", "todos", "uno", "su", "sus",
+    }
+
+
 def words(text):
     # "$18,000" is one word when it is spoken, so it is one word here too.
     return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
@@ -197,7 +216,10 @@ def main():
     ap.add_argument("--wpm", type=float, default=165, help="speaking rate (default 165)")
     ap.add_argument("--target", type=float, help="target length in seconds")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=["en", "es"], default="en",
+                    help="script language (default en, same as upstream)")
     args = ap.parse_args()
+    set_lang(args.lang)
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
     a = analyse(raw, wpm=args.wpm, target=args.target)
